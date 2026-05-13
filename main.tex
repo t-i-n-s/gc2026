@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+% --- 页面边距设置 ---
+\usepackage[margin=0.3in, top=4.8cm, bottom=0.3cm]{geometry} 
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{graphicx}  
+\usepackage{amsmath}  
+\usetikzlibrary{fadings}
+
+% --- 必须添加的宏包 ---
+\usepackage[most]{tcolorbox}    
+\usepackage{enumitem}           
+\usepackage{hyperref} 
+\usepackage{fontawesome5}       
+\usepackage[scaled]{helvet}     
+\usepackage{multirow} 
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+
+% --- 定义全新统一步调的学术科技色卡 ---
+\definecolor{icc-light-blue}{RGB}{240, 244, 248} 
+\definecolor{section-blue}{RGB}{28, 90, 160}       
+\definecolor{HeaderDarkBlue}{RGB}{12, 32, 68}    
+\definecolor{RibbonCyan}{RGB}{0, 185, 215}      
+\definecolor{FooterBlue}{RGB}{18, 55, 100} 
+
+% --- 样式设置 ---
+\tcbset{
+    moderncard/.style={
+        colback=white,                  
+        colframe=section-blue,          
+        coltitle=white,                 
+        fonttitle=\bfseries\normalsize, 
+        halign title=center,            
+        boxrule=0.8pt,                  
+        arc=3pt,                        
+        auto outer arc,
+        toptitle=3pt, bottomtitle=3pt,  
+        left=5pt, right=5pt, top=4pt, bottom=4pt, 
+        boxsep=0pt
+    },
+    smallcard/.style={
+        moderncard,
+        left=4pt, right=4pt, top=4pt, bottom=4pt 
+    }
+}
+
+\begin{document}
+\pagestyle{empty}
+% =========================================================
+% --- 1. 全新“破风斜切”科技页头 (加入星云网络底纹) ---
+% =========================================================
+\begin{tikzpicture}[remember picture, overlay]
+
+    % --- A. 顶部独立信息带 ---
+    \fill[icc-light-blue] (current page.north west) rectangle ([yshift=-1.1cm]current page.north east);
+    \draw[RibbonCyan, line width=1.5pt] (current page.north west |- 0,-1.1cm) -- (current page.north east |- 0,-1.1cm);
+
+    % IEEE Globecom Logo
+    \node[anchor=west, inner sep=0pt] at ([xshift=0.8cm, yshift=-0.55cm]current page.north west) {
+        \includegraphics[height=0.85cm]{fig/ieee-globecom.eps}
+    };
+    % IEEE ComSoc Logo
+    \node[anchor=east, inner sep=0pt] at ([xshift=-0.8cm, yshift=-0.55cm]current page.north east) {
+        \includegraphics[height=0.6cm]{fig/IEEE-ComSoc_IEEE_Logos_No-Tagline_Black.eps}
+    };
+    % 时间地点信息
+    \node[anchor=center, text=HeaderDarkBlue] at ([xshift=-0.2cm, yshift=-0.55cm]current page.north) {
+        \fontsize{9.5}{11}\selectfont \textbf{\faMapMarker\ Macau S.A.R., China \quad \faCalendar\ 7 -- 11 December 2026}
+    };
+
+   % --- B. 核心主题横幅 ---
+    \begin{scope}
+        \clip ([yshift=-1.1cm]current page.north west) rectangle ([yshift=-4.2cm]current page.north east);
+        \node[anchor=north east, inner sep=0pt] at ([xshift=4cm, yshift=-1.1cm]current page.north east) {
+            \includegraphics[height=3.1cm, width=14cm]{fig/gchome.png}
+        };
+    \end{scope}
+
+    % 绘制深蓝色斜切底色块
+    \fill[HeaderDarkBlue, opacity=0.98]
+        ([yshift=-1.1cm]current page.north west) --
+        ([xshift=-3.5cm, yshift=-1.1cm]current page.north east) --
+        ([xshift=-7.5cm, yshift=-4.2cm]current page.north east) --
+        ([yshift=-4.2cm]current page.north west) -- cycle;
+
+    % ⭐️ 核心新增：在深蓝底色上绘制科技网络拓扑 (被严格限制在斜切块内部)
+    \begin{scope}
+        \clip ([yshift=-1.1cm]current page.north west) --
+              ([xshift=-3.5cm, yshift=-1.1cm]current page.north east) --
+              ([xshift=-7.5cm, yshift=-4.2cm]current page.north east) --
+              ([yshift=-4.2cm]current page.north west) -- cycle;
+              
+        % 抽象的无线电/信任通信同心圆
+        \draw[RibbonCyan, opacity=0.08, line width=2.5pt] ([xshift=1.5cm, yshift=-2.6cm]current page.north west) circle (1.5cm);
+        \draw[RibbonCyan, opacity=0.04, line width=1pt] ([xshift=1.5cm, yshift=-2.6cm]current page.north west) circle (2.3cm);
+
+        % 绘制多边形网络连接线 (低透明度，防止干扰文字)
+        \draw[white, opacity=0.15, line width=0.6pt] 
+            ([xshift=1.5cm, yshift=-2cm]current page.north west) -- 
+            ([xshift=4cm, yshift=-1.5cm]current page.north west) -- 
+            ([xshift=6.5cm, yshift=-2.8cm]current page.north west) -- 
+            ([xshift=9.5cm, yshift=-1.8cm]current page.north west) --
+            ([xshift=12cm, yshift=-3cm]current page.north west) --
+            ([xshift=9.5cm, yshift=-3.8cm]current page.north west) -- 
+            ([xshift=6cm, yshift=-3.6cm]current page.north west) -- 
+            ([xshift=3cm, yshift=-3.2cm]current page.north west) -- cycle;
+
+        \draw[white, opacity=0.12, line width=0.5pt] 
+            ([xshift=4cm, yshift=-1.5cm]current page.north west) -- 
+            ([xshift=6cm, yshift=-3.6cm]current page.north west);
+        \draw[white, opacity=0.12, line width=0.5pt] 
+            ([xshift=6.5cm, yshift=-2.8cm]current page.north west) -- 
+            ([xshift=9.5cm, yshift=-3.8cm]current page.north west);
+
+        % 绘制发光的智能节点 (圆点)
+        \fill[RibbonCyan, opacity=0.5] ([xshift=1.5cm, yshift=-2cm]current page.north west) circle (2pt);
+        \fill[RibbonCyan, opacity=0.6] ([xshift=4cm, yshift=-1.5cm]current page.north west) circle (3pt);
+        \fill[white, opacity=0.4] ([xshift=6.5cm, yshift=-2.8cm]current page.north west) circle (2.5pt);
+        \fill[RibbonCyan, opacity=0.5] ([xshift=9.5cm, yshift=-1.8cm]current page.north west) circle (2.5pt);
+        \fill[RibbonCyan, opacity=0.3] ([xshift=12cm, yshift=-3cm]current page.north west) circle (1.5pt);
+        \fill[white, opacity=0.4] ([xshift=9.5cm, yshift=-3.8cm]current page.north west) circle (2pt);
+        \fill[RibbonCyan, opacity=0.6] ([xshift=6cm, yshift=-3.6cm]current page.north west) circle (2.5pt);
+        \fill[white, opacity=0.3] ([xshift=3cm, yshift=-3.2cm]current page.north west) circle (1.5pt);
+        
+        % 增加几个悬浮的数据碎片小光点
+        \fill[white, opacity=0.25] ([xshift=5cm, yshift=-2.2cm]current page.north west) circle (1.2pt);
+        \fill[RibbonCyan, opacity=0.25] ([xshift=8cm, yshift=-3.2cm]current page.north west) circle (1.5pt);
+        \fill[white, opacity=0.2] ([xshift=10.5cm, yshift=-2.4cm]current page.north west) circle (1pt);
+    \end{scope}
+
+    % 斜切边缘的高光青色线条 (覆盖在网络层之上，保持锐利)
+    \draw[RibbonCyan, line width=2pt]
+        ([xshift=-3.5cm, yshift=-1.1cm]current page.north east) --
+        ([xshift=-7.5cm, yshift=-4.2cm]current page.north east);
+    \draw[RibbonCyan, line width=0.5pt, opacity=0.6]
+        ([xshift=-3.2cm, yshift=-1.1cm]current page.north east) --
+        ([xshift=-7.2cm, yshift=-4.2cm]current page.north east); 
+
+    % 主标题文本
+    \node[anchor=center, text=white, align=center] at ([xshift=-0.5cm, yshift=-2.65cm]current page.north) {
+        {\fontsize{18}{22}\selectfont \textbf{Workshop on \textcolor{RibbonCyan}{Trust- and Intelligence-Native}}}\\ [4pt]
+        {\fontsize{18}{22}\selectfont \textbf{Networks and Systems (TINS)}}
+    };
+
+    % --- C. Call for Papers 醒目栏 ---
+    \fill[section-blue] ([yshift=-4.2cm]current page.north west) rectangle ([yshift=-5.0cm]current page.north east);
+    \node[anchor=center, text=white] at ([yshift=-4.6cm]current page.north) {
+        {\fontsize{15}{15}\selectfont \textbf{C A L L \quad F O R \quad P A P E R S}}
+    };
+
+\end{tikzpicture}
+
+% =========================================================
+% --- 2. 正文卡片化排版 ---
+% =========================================================
+\noindent
+% --- 左侧栏：占 66% 宽度 ---
+\begin{minipage}[t]{0.66\textwidth}
+    \vspace{0pt} 
+    
+    % 卡片 1: Scope and Motivation 
+    \begin{tcolorbox}[moderncard, title={\faBullseye \hspace{4pt} SCOPE AND MOTIVATION}]
+        \fontsize{10}{11.5}\selectfont 
+        The rapid wireless evolution towards 6G, coupled with its unprecedented convergence with AI and collaborative computing, is enabling a wide range of networked systems and complex applications. However, current communication and computing architectures are designed in isolation and operated under predefined goals, leading to amplified security risks and degraded effectiveness when systems scale up. Addressing these challenges requires intelligent orchestration of communication and computing resources through distributed collaboration, driving a paradigm shift from situation-agnostic, preconfigured systems to dynamic, goal-oriented operation that adapts to evolving user requirements. In this context, trust has emerged as a foundational mechanism for enabling dynamic collaboration and goal fulfillment by holistically assessing collaborators’ capabilities and guiding coordinated, goal-oriented task execution in complex systems. Realizing this vision requires the development of trust- and intelligence-native networks and systems, where trust and intelligence are intrinsically embedded within system architecture, operational logic, and dynamic collaboration. The Workshop on Trust- and Intelligence-Native Networks and Systems (TINS) invites cutting-edge research on new concepts, models, and applications related to trust and intelligence in future systems. 
+    \end{tcolorbox}
+
+    \vspace{0.15cm} 
+
+    % 卡片 2: Topics of Interest 
+    \begin{tcolorbox}[moderncard, title={\faLightbulb \hspace{4pt} TOPICS OF INTEREST}]
+        \fontsize{10}{11.5}\selectfont
+        Topics of interest include, but are not limited to:
+        \vspace{2pt}
+        
+        \begin{itemize}[leftmargin=12pt, itemsep=-0.45pt, topsep=0pt]
+            \item System modeling, goal-oriented optimization and operation of networks
+            \item Situation-awareness through collaborative sensing and computing
+            \item Protocols for trust- and intelligence-native networks and systems
+            \item Trust- and intelligence-native architectures for future networks
+            \item Task-specific trust modeling
+            \item Dynamic and evolving trust modeling in large-scale networks
+            \item Trust evaluation under uncertainty and incomplete information
+            \item Trust-aware routing, access control, and resource management
+            \item Integrated trust, security, and privacy mechanisms
+            \item Interpretability, explainability, and transparency in trust modeling
+            \item Trust-aware collaborator selection and coordination
+            \item Intelligent task decomposition and dynamic collaboration formation
+            \item Collective intelligence for goal-oriented network operation
+            \item Task-oriented intelligence orchestration and decision-making
+            \item Distributed collaboration among resource-constrained devices
+            \item Explainable and trustworthy AI for future networks
+            \item Embodied AI / Agentic AI for intelligence-native systems 
+            \item Physical AI for spatial intelligence systems
+            \item Evaluation metrics for trust- and intelligence-native systems
+            \item Testbeds and real-world deployments
+        \end{itemize}
+    \end{tcolorbox}
+
+\end{minipage}% 
+\hfill 
+% --- 右侧栏：占 32% 宽度 ---
+\begin{minipage}[t]{0.32\textwidth}
+    \vspace{0pt} 
+
+    % 卡片 3: General Co-Chairs 
+    \begin{tcolorbox}[smallcard, title={\faUsers \hspace{4pt} GENERAL CO-CHAIRS}]
+        \fontsize{9}{10.5}\selectfont
+        \textbf{Xianbin Wang}\\ \textit{Western University, Canada} \\ xianbin.wang@uwo.ca \\[5pt] 
+        \textbf{Dusit Niyato}\\ \textit{Nanyang Technological University, Singapore} \\ dniyato@ntu.edu.sg \\[5pt]
+        \textbf{Lei Zhang}\\ \textit{University of Glasgow, UK} \\ lei.zhang@glasgow.ac.uk
+    \end{tcolorbox}
+
+    \vspace{0.15cm} 
+
+    % 卡片 4: TPC Co-Chairs 
+    \begin{tcolorbox}[smallcard, title={\faUsers \hspace{4pt} TPC CO-CHAIRS}]
+        \fontsize{9}{10.5}\selectfont
+        \textbf{Naofal Al-Dhahir}\\ \textit{University of Texas at Dallas, USA} \\ aldhahir@utdallas.edu \\[4pt]
+        \textbf{Zehui Xiong}\\ \textit{Queen's University Belfast, UK} \\ z.xiong@qub.ac.uk \\[4pt]
+        \textbf{Derrick Wing Kwan Ng} \\ \textit{University of New South Wales, Australia} \\ w.k.ng@unsw.edu.au \\[4pt]
+        \textbf{Botao Zhu (Main Contact)}\\ \textit{Western University, Canada} \\ bzhu88@uwo.ca \\[4pt]
+        \textbf{He Fang}\\ \textit{Fujian Normal University, China} \\ fanghe@fjnu.edu.cn \\[4pt]
+        \textbf{Mahendra Shukla}\\ \textit{ABV-Indian Institute of Information\\ Technology and Management, India} \\ mahendra@iiitm.ac.in
+    \end{tcolorbox}
+
+    \vspace{0.15cm} 
+
+    % 卡片 5: Important Dates 
+    \begin{tcolorbox}[smallcard, title={\faCalendarCheck \hspace{4pt} IMPORTANT DATES}]
+        \fontsize{9}{11}\selectfont
+        \textbf{Paper Submission:} 10 August 2026 \\[1pt]
+        \textbf{Acceptance:} 20 September 2026 \\[1pt]
+        \textbf{Camera-Ready:} 30 September 2026\\[1pt]
+        \textbf{Workshop Date:} 7 December 2026
+    \end{tcolorbox}
+
+    \vspace{0.15cm} 
+
+    % 卡片 6: Submission Instruction 
+    \begin{tcolorbox}[smallcard, title={\faPaperPlane \hspace{4pt} SUBMISSION}]
+        \fontsize{9}{11}\selectfont
+        All papers for technical workshop should be submitted via EDAS. Full instructions and important deadlines are posted at \\
+        \url{https://globecom2026.ieee-globecom.org/}
+    \end{tcolorbox}
+
+\end{minipage}
+
+\vfill
+
+% =========================================================
+% --- 3. 全新升级版：高亮加大且拉开间距的科技四栏页脚 ---
+% =========================================================
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[FooterBlue] (current page.south west) rectangle ([yshift=1.6cm]current page.south east);
+    
+    \begin{scope}
+        \clip (current page.south west) rectangle ([yshift=1.6cm]current page.south east);
+        \draw[RibbonCyan, opacity=0.2, line width=1pt] ([xshift=0.5cm, yshift=0.3cm]current page.south west) -- ++(1,0) -- ++(0.3,0.3) -- ++(2,0);
+        \draw[RibbonCyan, opacity=0.2, line width=1pt] ([xshift=2cm, yshift=1.0cm]current page.south west) -- ++(0.5,-0.5) -- ++(1.5,0);
+        \fill[RibbonCyan, opacity=0.2] ([xshift=3.8cm, yshift=0.6cm]current page.south west) circle (1.5pt);
+        \fill[RibbonCyan, opacity=0.2] ([xshift=4cm, yshift=0.4cm]current page.south west) circle (1.5pt);
+        
+        \draw[RibbonCyan, opacity=0.2, line width=1pt] ([xshift=17cm, yshift=0.4cm]current page.south west) -- ++(1,0) -- ++(0.4,0.4) -- ++(2,0);
+        \draw[RibbonCyan, opacity=0.2, line width=1pt] ([xshift=16.5cm, yshift=1.1cm]current page.south west) -- ++(0.8,0) -- ++(0.3,-0.3) -- ++(1,0);
+        \fill[RibbonCyan, opacity=0.2] ([xshift=17cm, yshift=0.4cm]current page.south west) circle (1.5pt);
+        \fill[RibbonCyan, opacity=0.2] ([xshift=18.6cm, yshift=0.8cm]current page.south west) circle (1.5pt);
+    \end{scope}
+
+    \def\blockwidth{5.0cm}
+    \def\footY{0.8cm} 
+    
+    \node[anchor=center, text=white] at ([xshift=2.7cm, yshift=\footY]current page.south west) {
+        \begin{minipage}{\blockwidth}
+            \begin{minipage}[c]{0.9cm} 
+                \centering
+                \fontsize{24}{24}\selectfont \faCheckCircle
+            \end{minipage}%
+            \hspace{0.25cm}% 
+            \begin{minipage}[c]{3.7cm} 
+                \textbf{\fontsize{9.5}{11}\selectfont TRUST}\\[2pt] 
+                \fontsize{8}{9.5}\selectfont\raggedright Build trustworthy collaboration in dynamic environments
+            \end{minipage}
+        \end{minipage}
+    };
+    
+    \draw[white, opacity=0.4, line width=0.6pt] ([xshift=5.4cm, yshift=0.3cm]current page.south west) -- ([xshift=5.4cm, yshift=1.3cm]current page.south west);
+
+    \node[anchor=center, text=white] at ([xshift=8.1cm, yshift=\footY]current page.south west) {
+        \begin{minipage}{\blockwidth}
+            \begin{minipage}[c]{0.9cm}
+                \centering
+                \fontsize{24}{24}\selectfont \faBrain
+            \end{minipage}%
+            \hspace{0.25cm}% 
+            \begin{minipage}[c]{3.7cm}
+                \textbf{\fontsize{9.5}{11}\selectfont INTELLIGENCE}\\[2pt]
+                \fontsize{8}{9.5}\selectfont\raggedright Leverage AI for adaptive and goal-oriented systems
+            \end{minipage}
+        \end{minipage}
+    };
+
+    \draw[white, opacity=0.4, line width=0.6pt] ([xshift=10.8cm, yshift=0.3cm]current page.south west) -- ([xshift=10.8cm, yshift=1.3cm]current page.south west);
+
+    \node[anchor=center, text=white] at ([xshift=13.5cm, yshift=\footY]current page.south west) {
+        \begin{minipage}{\blockwidth}
+            \begin{minipage}[c]{0.9cm}
+                \centering
+                \fontsize{24}{24}\selectfont \faHandshake
+            \end{minipage}%
+            \hspace{0.25cm}% 
+            \begin{minipage}[c]{3.7cm}
+                \textbf{\fontsize{9.5}{11}\selectfont COLLABORATION}\\[2pt]
+                \fontsize{8}{9.5}\selectfont\raggedright Enable coordinated action across diverse stakeholders
+            \end{minipage}
+        \end{minipage}
+    };
+
+    \draw[white, opacity=0.4, line width=0.6pt] ([xshift=16.2cm, yshift=0.3cm]current page.south west) -- ([xshift=16.2cm, yshift=1.3cm]current page.south west);
+
+    \node[anchor=center, text=white] at ([xshift=18.9cm, yshift=\footY]current page.south west) {
+        \begin{minipage}{\blockwidth}
+            \begin{minipage}[c]{0.9cm}
+                \centering
+                \fontsize{24}{24}\selectfont \faGlobe
+            \end{minipage}%
+            \hspace{0.25cm}% 
+            \begin{minipage}[c]{3.7cm}
+                \textbf{\fontsize{9.5}{11}\selectfont FUTURE NETWORKS}\\[2pt]
+                \fontsize{8}{9.5}\selectfont\raggedright Advance 6G and beyond with intelligence and trust
+            \end{minipage}
+        \end{minipage}
+    };
+
+\end{tikzpicture}
+% =========================================================
+% --- 3. 页脚设计 结束 ---
+% =========================================================
+
+\end{document}
